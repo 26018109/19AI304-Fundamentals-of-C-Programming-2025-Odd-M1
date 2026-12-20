@@ -26,7 +26,24 @@ To build a C program that prints integer, float,character, and string literals o
 ### Step 4: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int year = 2026;              // Integer literal
+    double pi = 3.14159;          // Floating-point literal
+    char grade = 'A';             // Character literal
+    const char *msg = "Hello, C"; // String literal
+
+    printf("Integer: %d\n", year);
+    printf("Float:   %.5f\n", pi);
+    printf("Char:    %c\n", grade);
+    printf("String:  %s\n", msg);
+
+    return 0;
+}
 # Output:
+<img width="213" height="129" alt="Screenshot 2026-12-20 124207" src="https://github.com/user-attachments/assets/d2ea555c-8c18-4c1c-9c5a-8e278894af46" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -57,7 +74,21 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6:  
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_USERS 100   // Macro constant (preprocessor)
+
+int main(void) {
+    const int LIMIT = 50; // Constant variable (typed)
+
+    printf("Macro constant:    %d\n", MAX_USERS);
+    printf("Constant variable: %d\n", LIMIT);
+
+    return 0;
+}
 # Output:
+<img width="283" height="77" alt="Screenshot 2026-12-20 124333" src="https://github.com/user-attachments/assets/114ba37a-674f-4e85-a49b-591d2a8795e7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -81,7 +112,24 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 5:    
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int age = 21;                        // Integer data type
+    float temp = 36.6f;                  // Single-precision floating-point
+    double precise_pi = 3.14159265359;   // Double-precision floating-point
+    char initial = 'S';                  // Character data type
+
+    printf("int:    %d\n", age);
+    printf("float:  %.2f\n", temp);
+    printf("double: %.10lf\n", precise_pi);
+    printf("char:   %c\n", initial);
+
+    return 0;
+}
 # Output:
+<img width="279" height="139" alt="Screenshot 2026-12-20 124559" src="https://github.com/user-attachments/assets/9d572e01-3ec2-4dfe-8af1-1d6b380d4e41" />
+
 # Result: 
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd
@@ -120,7 +168,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &a, &b) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    // Arithmetic operations
+    printf("\n--- Arithmetic Operations ---\n");
+    printf("Addition (a + b):       %d\n", a + b);
+    printf("Subtraction (a - b):    %d\n", a - b);
+    printf("Multiplication (a * b): %d\n", a * b);
+    if (b != 0) {
+        printf("Division (a / b):       %d\n", a / b);
+        printf("Remainder (a %% b):      %d\n", a % b);
+    } else {
+        printf("Division / Remainder:   undefined (division by zero)\n");
+    }
+
+    // Bitwise operations (cast to unsigned for safe shifts/display)
+    unsigned int ua = (unsigned int)a;
+    printf("\n--- Bitwise Operations ---\n");
+    printf("AND (a & b):            %d\n", a & b);
+    printf("OR (a | b):             %d\n", a | b);
+    printf("XOR (a ^ b):            %d\n", a ^ b);
+    printf("NOT (~a):               %d\n", ~a);
+
+    if (b >= 0 && b < (int)(sizeof(unsigned int) * 8)) {
+        printf("Left shift (a << b):    %u\n", ua << b);
+        printf("Right shift (a >> b):   %u\n", ua >> b);
+    } else {
+        printf("Shifts: skipped (b must be between 0 and %zu)\n",
+               sizeof(unsigned int) * 8 - 1);
+    }
+
+    return 0;
+}
 # Output:
+<img width="300" height="457" alt="Screenshot 2026-12-20 124744" src="https://github.com/user-attachments/assets/6ae34961-6393-4528-90ba-9ef981582ef0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,7 +256,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    char ch;
+
+    printf("Enter a character: ");
+    if (scanf(" %c", &ch) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    const char *category =
+        (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+         ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+            ? "Vowel"
+            : (((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
+                   ? "Consonant"
+                   : ((ch >= '0' && ch <= '9') ? "Digit" : "Special symbol"));
+
+    printf("'%c' is a %s.\n", ch, category);
+
+    return 0;
+}
+
+
 # Output:
+<img width="363" height="91" alt="Screenshot 2026-12-20 124925" src="https://github.com/user-attachments/assets/f1db2f76-a287-4643-bc62-4eb7b0bf1266" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
